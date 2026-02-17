@@ -1,0 +1,58 @@
+body{
+    margin:0; padding:0; display:flex;
+    justify-content:center; align-items:center;
+    height:100vh; background:#0c0c1a; color:#fff;
+    font-family:sans-serif; overflow:hidden;
+}
+
+/* Canvas for particles */
+#bg-canvas{
+    position:fixed; top:0; left:0; width:100%; height:100%;
+    z-index:0;
+}
+
+/* Loader container */
+.loader-container{
+    display:flex; flex-direction:column;
+    gap:50px; align-items:center; z-index:2; position:relative;
+}
+
+/* --- Text Loader --- */
+.text-loader{
+    display:flex; gap:5px; font-size:2em; color:#ff3cac;
+}
+.text-loader span{
+    opacity:0; transform:translateY(-20px);
+    animation:textBounce 1.2s infinite;
+    text-shadow:0 0 10px #ff3cac,0 0 20px #ff3cac;
+}
+.text-loader span:nth-child(1){animation-delay:0s;}
+.text-loader span:nth-child(2){animation-delay:0.2s;}
+.text-loader span:nth-child(3){animation-delay:0.4s;}
+.text-loader span:nth-child(4){animation-delay:0.6s;}
+.text-loader span:nth-child(5){animation-delay:0.8s;}
+.text-loader span:nth-child(6){animation-delay:1s;}
+.text-loader span:nth-child(7){animation-delay:1.2s;}
+@keyframes textBounce{
+    0%,100%{opacity:0; transform:translateY(0);}
+    50%{opacity:1; transform:translateY(-15px);}
+}
+
+/* --- Circle Loader --- */
+.circle-loader{
+    display:flex; gap:15px;
+}
+.circle{
+    width:15px; height:15px; background:#00ff9c;
+    border-radius:50%;
+    animation:circleScale 1s infinite ease-in-out;
+    box-shadow: 0 0 10px #00ff9c, 0 0 20px #00ff9c;
+}
+.c1{animation-delay:0s;}
+.c2{animation-delay:0.2s;}
+.c3{animation-delay:0.4s;}
+.c4{animation-delay:0.6s;}
+@keyframes circleScale{
+    0%,100%{transform:scale(0);}
+    50%{transform:scale(1.2);}
+}
